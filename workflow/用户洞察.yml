@@ -1,0 +1,2714 @@
+app:
+  description: 这个工作流本质上是一个“先分流、再专门分析、最后融合决策”的用户洞察链路。
+  icon: eyes
+  icon_background: '#FEF7C3'
+  icon_type: emoji
+  mode: workflow
+  name: 用户洞察
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.45@7f2b2d5b163de4c1ad8fad80e624c08d47ed7942a6a534e88e5786e65073f3ca
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1783431209197-source-1783432027410-target
+      selected: false
+      source: '1783431209197'
+      sourceHandle: source
+      target: '1783432027410'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: code
+      id: 1783432027410-source-1783432158047-target
+      selected: false
+      source: '1783432027410'
+      sourceHandle: source
+      target: '1783432158047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783432158047-source-1783432461027-target
+      selected: false
+      source: '1783432158047'
+      sourceHandle: source
+      target: '1783432461027'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1783432461027-source-1783434116461-target
+      selected: false
+      source: '1783432461027'
+      sourceHandle: source
+      target: '1783434116461'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783434116461'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1783434116461start-source-1783434180866-target
+      selected: false
+      source: 1783434116461start
+      sourceHandle: source
+      target: '1783434180866'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783434116461'
+        sourceType: llm
+        targetType: code
+      id: 1783434180866-source-1783435084982-target
+      selected: false
+      source: '1783434180866'
+      sourceHandle: source
+      target: '1783435084982'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1783434116461-source-1783436392974-target
+      selected: false
+      source: '1783434116461'
+      sourceHandle: source
+      target: '1783436392974'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1783436392974-source-17834400932510-target
+      selected: false
+      source: '1783436392974'
+      sourceHandle: source
+      target: '17834400932510'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834400932510'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1783440093251start-source-1783440374535-target
+      selected: false
+      source: 1783440093251start
+      sourceHandle: source
+      target: '1783440374535'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834400932510'
+        sourceType: llm
+        targetType: code
+      id: 1783440374535-source-1783440404411-target
+      selected: false
+      source: '1783440374535'
+      sourceHandle: source
+      target: '1783440404411'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405565110'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1783440556511start-source-1783440556511017834405565110-target
+      selected: false
+      source: 1783440556511start
+      sourceHandle: source
+      target: '1783440556511017834405565110'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405565110'
+        sourceType: llm
+        targetType: code
+      id: 1783440556511017834405565110-source-1783440556511017834405565111-target
+      selected: false
+      source: '1783440556511017834405565110'
+      sourceHandle: source
+      target: '1783440556511017834405565111'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405768340'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1783440576834start-source-1783440576834017834405768340-target
+      selected: false
+      source: 1783440576834start
+      sourceHandle: source
+      target: '1783440576834017834405768340'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405768340'
+        sourceType: llm
+        targetType: code
+      id: 1783440576834017834405768340-source-1783440576834017834405768341-target
+      selected: false
+      source: '1783440576834017834405768340'
+      sourceHandle: source
+      target: '1783440576834017834405768341'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1783440585015start-source-1783440585015017834405850150-target
+      selected: false
+      source: 1783440585015start
+      sourceHandle: source
+      target: '1783440585015017834405850150'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        sourceType: llm
+        targetType: code
+      id: 1783440585015017834405850150-source-1783440585015017834405850151-target
+      selected: false
+      source: '1783440585015017834405850150'
+      sourceHandle: source
+      target: '1783440585015017834405850151'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1783436392974-source-17834405565110-target
+      selected: false
+      source: '1783436392974'
+      sourceHandle: source
+      target: '17834405565110'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1783436392974-source-17834405768340-target
+      selected: false
+      source: '1783436392974'
+      sourceHandle: source
+      target: '17834405768340'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1783436392974-source-17834405850150-target
+      selected: false
+      source: '1783436392974'
+      sourceHandle: source
+      target: '17834405850150'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 17834400932510-source-1783521951848-target
+      selected: false
+      source: '17834400932510'
+      sourceHandle: source
+      target: '1783521951848'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 17834405565110-source-1783522055711-target
+      selected: false
+      source: '17834405565110'
+      sourceHandle: source
+      target: '1783522055711'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 17834405768340-source-17835223989700-target
+      selected: false
+      source: '17834405768340'
+      sourceHandle: source
+      target: '17835223989700'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        sourceType: code
+        targetType: code
+      id: 1783440585015017834405850151-source-1783522532303-target
+      selected: false
+      source: '1783440585015017834405850151'
+      sourceHandle: source
+      target: '1783522532303'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 17834405850150-source-1783522602007-target
+      selected: false
+      source: '17834405850150'
+      sourceHandle: source
+      target: '1783522602007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783436392974-source-1783522656521-target
+      selected: false
+      source: '1783436392974'
+      sourceHandle: source
+      target: '1783522656521'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17835223989700-source-1783526532013-target
+      selected: false
+      source: '17835223989700'
+      sourceHandle: source
+      target: '1783526532013'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783522602007-source-1783526578478-target
+      selected: false
+      source: '1783522602007'
+      sourceHandle: source
+      target: '1783526578478'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783521951848-source-1783689682646-target
+      selected: false
+      source: '1783521951848'
+      sourceHandle: source
+      target: '1783689682646'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1783689682646-source-1783689753646-target
+      selected: false
+      source: '1783689682646'
+      sourceHandle: source
+      target: '1783689753646'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1783689753646-source-1783690199493-target
+      selected: false
+      source: '1783689753646'
+      sourceHandle: source
+      target: '1783690199493'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783690199493-source-1783690334406-target
+      selected: false
+      source: '1783690199493'
+      sourceHandle: source
+      target: '1783690334406'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1783690334406-source-1783690386709-target
+      selected: false
+      source: '1783690334406'
+      sourceHandle: source
+      target: '1783690386709'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1783690386709-source-1783690482845-target
+      selected: false
+      source: '1783690386709'
+      sourceHandle: source
+      target: '1783690482845'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 17836906528440-source-17836906528441-target
+      selected: false
+      source: '17836906528440'
+      sourceHandle: source
+      target: '17836906528441'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 17836906528441-source-17836906528442-target
+      selected: false
+      source: '17836906528441'
+      sourceHandle: source
+      target: '17836906528442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17836906528442-source-17836906528443-target
+      selected: false
+      source: '17836906528442'
+      sourceHandle: source
+      target: '17836906528443'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17836906528443-source-17836906528444-target
+      selected: false
+      source: '17836906528443'
+      sourceHandle: source
+      target: '17836906528444'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17836906528444-source-17836906528445-target
+      selected: false
+      source: '17836906528444'
+      sourceHandle: source
+      target: '17836906528445'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783522055711-source-17836906528440-target
+      selected: false
+      source: '1783522055711'
+      sourceHandle: source
+      target: '17836906528440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17836906528445-source-1783691889383-target
+      selected: false
+      source: '17836906528445'
+      sourceHandle: source
+      target: '1783691889383'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783526532013-source-1783691889383-target
+      selected: false
+      source: '1783526532013'
+      sourceHandle: source
+      target: '1783691889383'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783690482845-source-1783691889383-target
+      selected: false
+      source: '1783690482845'
+      sourceHandle: source
+      target: '1783691889383'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1783526578478-source-1783691889383-target
+      selected: false
+      source: '1783526578478'
+      sourceHandle: source
+      target: '1783691889383'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1783691889383-source-1783692936600-target
+      selected: false
+      source: '1783691889383'
+      sourceHandle: source
+      target: '1783692936600'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1783692936600-source-1783693241070-target
+      selected: false
+      source: '1783692936600'
+      sourceHandle: source
+      target: '1783693241070'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1783522656521-source-1783693241070-target
+      source: '1783522656521'
+      sourceHandle: source
+      target: '1783693241070'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 文件批量输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hide: false
+          hint: ''
+          label: 原始用户反馈文件
+          max_length: null
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: raw_feedback_file
+      height: 109
+      id: '1783431209197'
+      position:
+        x: 76.85611448557461
+        y: 263.49896653743247
+      positionAbsolute:
+        x: 76.85611448557461
+        y: 263.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_array_file: false
+        selected: false
+        title: 提取文本
+        type: document-extractor
+        variable_selector:
+        - '1783431209197'
+        - raw_feedback_file
+      height: 104
+      id: '1783432027410'
+      position:
+        x: 367.15368715960494
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 367.15368715960494
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import csv\nimport io\nimport re\n\nHEADER_ALIASES = {\n    \"user_id\"\
+          : {\"user_id\", \"userid\", \"uid\", \"用户id\", \"用户_id\"},\n    \"timestamp\"\
+          : {\"timestamp\", \"time\", \"date\", \"datetime\", \"时间\", \"时间戳\"},\n\
+          \    \"text\": {\"text\", \"content\", \"feedback\", \"comment\", \"内容\"\
+          , \"反馈\", \"评论\"},\n}\n\ndef excel_serial_to_date(val: str) -> str:\n  \
+          \  val = (val or \"\").strip()\n    if not val:\n        return \"\"\n \
+          \   if re.match(r\"^\\d{4}-\\d{2}-\\d{2}\", val) or re.match(r\"^\\d{2}-\\\
+          d{2}-\\d{2}\", val):\n        return val\n    try:\n        n = float(val)\n\
+          \        if 30000 < n < 60000:\n            from datetime import datetime,\
+          \ timedelta\n            return (datetime(1899, 12, 30) + timedelta(days=n)).strftime(\"\
+          %Y-%m-%d\")\n    except Exception:\n        pass\n    return val\n\ndef\
+          \ is_separator_row(cols: list) -> bool:\n    \"\"\"跳过 Markdown 表格分隔行 |---|---|\
+          \ 或 --------\"\"\"\n    if not cols:\n        return True\n    joined =\
+          \ \"\".join((c or \"\").strip() for c in cols)\n    if not joined:\n   \
+          \     return True\n    return bool(re.match(r\"^[-—:|,\\s]+$\", joined))\n\
+          \ndef is_header_row(cols: list) -> bool:\n    \"\"\"识别表头行：user_id / timestamp\
+          \ / text\"\"\"\n    if len(cols) < 2:\n        return False\n    lowered\
+          \ = [(c or \"\").strip().lower() for c in cols[:3]]\n    hits = 0\n    for\
+          \ key, aliases in HEADER_ALIASES.items():\n        if any(cell in aliases\
+          \ for cell in lowered):\n            hits += 1\n    return hits >= 2\n\n\
+          def parse_cols(cols: list) -> dict | None:\n    while cols and not (cols[0]\
+          \ or \"\").strip():\n        cols.pop(0)\n    if is_separator_row(cols):\n\
+          \        return None\n    if is_header_row(cols):\n        return None\n\
+          \    if len(cols) < 3:\n        return None\n\n    user_id = (cols[0] or\
+          \ \"\").strip()\n    timestamp = excel_serial_to_date(cols[1])\n    text\
+          \ = \",\".join(c.strip() for c in cols[2:] if c is not None).strip()\n \
+          \   text = text.rstrip(\",\").strip()  # 去掉末尾多余逗号\n\n    if not text or\
+          \ not user_id:\n        return None\n\n    return {\n        \"user_id\"\
+          : user_id,\n        \"timestamp\": timestamp,\n        \"text\": text,\n\
+          \    }\n\ndef split_line(line: str) -> list:\n    line = line.strip()\n\
+          \    # Markdown 表格行：| a | b | c |\n    if line.startswith(\"|\") and line.endswith(\"\
+          |\"):\n        line = line[1:-1]\n        return [p.strip() for p in line.split(\"\
+          |\")]\n    if \",\" in line:\n        return next(csv.reader([line]))\n\
+          \    if \"\\t\" in line:\n        return line.split(\"\\t\")\n    if \"\
+          |\" in line:\n        return [p.strip() for p in line.split(\"|\")]\n  \
+          \  return [line]\n\ndef main(file_text: str) -> dict:\n    items = []\n\
+          \    text = (file_text or \"\").strip()\n    if not text:\n        return\
+          \ {\"items\": items}\n\n    for line in text.splitlines():\n        line\
+          \ = line.strip()\n        if not line:\n            continue\n\n       \
+          \ cols = split_line(line)\n        row = parse_cols(cols)\n        if row:\n\
+          \            row[\"source_id\"] = f\"s{len(items)+1}\"\n            items.append(row)\n\
+          \n    return {\"items\": items}"
+        code_language: python3
+        outputs:
+          items:
+            children: null
+            type: array[object]
+        selected: false
+        title: 文本切成结构化数组
+        type: code
+        variables:
+        - value_selector:
+          - '1783432027410'
+          - text
+          value_type: string
+          variable: file_text
+      height: 52
+      id: '1783432158047'
+      position:
+        x: 656.5781451019033
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 656.5781451019033
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "\ndef main(items: list) -> dict:\n    cleaned = []\n    seen = {} \
+          \ # user_id -> 最近一条文本，用于同用户近期重复去重\n\n    ad_keywords = [\"加微信\", \"代理\"\
+          , \"优惠券\", \"点击链接\", \"http://\", \"https://\"]\n\n    for it in items:\n\
+          \        text = (it.get(\"text\") or \"\").strip()\n\n        # 1) 过滤空文本\
+          \ / 过短无意义\n        if len(text) < 2:\n            continue\n\n        #\
+          \ 2) 简单广告过滤\n        if any(kw in text for kw in ad_keywords):\n       \
+          \     continue\n\n        # 3) 同一用户近期完全重复的文本，只留一条\n        uid = it.get(\"\
+          user_id\", \"unknown\")\n        if seen.get(uid) == text:\n           \
+          \ continue\n        seen[uid] = text\n\n        cleaned.append(it)\n\n \
+          \   return {\"cleaned_items\": cleaned}"
+        code_language: python3
+        outputs:
+          cleaned_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: 数据清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1783432158047'
+          - items
+          value_type: array[object]
+          variable: items
+      height: 52
+      id: '1783432461027'
+      position:
+        x: 951.2424122349107
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 951.2424122349107
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 381
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1783432461027'
+        - cleaned_items
+        output_selector:
+        - '1783435084982'
+        - routed
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783434116461start
+        title: 意图识别 路由
+        type: iteration
+        width: 318
+      height: 381
+      id: '1783434116461'
+      position:
+        x: 1251.1464885586272
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 1251.1464885586272
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 318
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783434116461start
+      parentId: '1783434116461'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1275.1464885586272
+        y: 352.49896653743247
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783434116461'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 5eab961c-d05e-423c-a29d-a3238b417209
+          role: system
+          text: "你是用户反馈意图识别助手。判断下面这条反馈属于哪些意图（可多选）。\n\n意图类型：\n- feature：功能需求（想要新能力、希望改进、隐含的效率诉求）\n\
+            - issue：问题/障碍（报错、卡住、结果不对、找不到入口）\n- opinion：评价/认知（主观感受、品牌印象、竞品对比）\n- risk：风险信号（流失、投诉、换竞品、付费客户受损）\n\
+            - other：以上都不明确\n\n要求：\n1. 一条反馈可以同时命中多个意图，用数组表示。\n2. 完全无法判断时返回 [\"other\"\
+            ]。\n3. 必须严格输出 JSON，不要有任何解释文字、不要用 ``` 代码块包裹。\n\n输出格式：\n{\n  \"primary_intent\"\
+            : \"主意图（单个）\",\n  \"all_intents\": [\"命中的全部意图\"],\n  \"route_reason\"\
+            : \"为什么这么判断，一句话\",\n  \"evidence_sentence\": \"触发判断的原文片段\"\n}"
+        - id: b67a8100-d0a7-40bd-8a42-9b0656297641
+          role: user
+          text: 反馈内容：{{#1783434116461.item#}}/
+        selected: false
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783434180866'
+      parentId: '1783434116461'
+      position:
+        x: 25.537666265623102
+        y: 134.87015464769877
+      positionAbsolute:
+        x: 1276.6841548242503
+        y: 419.36912118513123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\nimport json\n\ndef main(llm_text: str, origin: dict) -> dict:\n \
+          \   txt = (llm_text or \"\").strip()\n    # 容错：万一模型还是加了 ``` 代码块\n    if\
+          \ txt.startswith(\"```\"):\n        txt = txt.strip(\"`\")\n        if txt.startswith(\"\
+          json\"):\n            txt = txt[4:]\n    try:\n        parsed = json.loads(txt)\n\
+          \    except Exception:\n        parsed = {\"primary_intent\": \"other\"\
+          , \"all_intents\": [\"other\"],\n                  \"route_reason\": \"\
+          解析失败\", \"evidence_sentence\": \"\"}\n\n    # 把原始信息 + 意图判断合并到一起，带着往后走\n\
+          \    return {\"routed\": {\n        \"source_id\": origin.get(\"source_id\"\
+          ),\n        \"user_id\": origin.get(\"user_id\"),\n        \"timestamp\"\
+          : origin.get(\"timestamp\"),\n        \"text\": origin.get(\"text\"),\n\
+          \        \"primary_intent\": parsed.get(\"primary_intent\", \"other\"),\n\
+          \        \"all_intents\": parsed.get(\"all_intents\", [\"other\"]),\n  \
+          \      \"route_reason\": parsed.get(\"route_reason\", \"\"),\n        \"\
+          evidence_sentence\": parsed.get(\"evidence_sentence\", \"\"),\n    }}\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1783434116461'
+        outputs:
+          routed:
+            children: null
+            type: object
+        selected: false
+        title: json格式解析
+        type: code
+        variables:
+        - value_selector:
+          - '1783434180866'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '1783434116461'
+          - item
+          value_type: object
+          variable: origin
+      height: 52
+      id: '1783435084982'
+      parentId: '1783434116461'
+      position:
+        x: 27.70052123239293
+        y: 261.06060777319476
+      positionAbsolute:
+        x: 1278.8470097910201
+        y: 545.5595743106272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(routed_items: list) -> dict:\n    feature_list, issue_list,\
+          \ opinion_list, risk_list, others_list = [], [], [], [], []\n\n    for it\
+          \ in routed_items:\n        intents = it.get(\"all_intents\", []) or [\"\
+          other\"]\n\n        # other 直接进 others，不参与后续分析\n        if \"other\" in\
+          \ intents and len(intents) == 1:\n            others_list.append(it)\n \
+          \           continue\n\n        # 命中哪个就进哪个，允许一条进多个\n        if \"feature\"\
+          \ in intents: feature_list.append(it)\n        if \"issue\" in intents:\
+          \   issue_list.append(it)\n        if \"opinion\" in intents: opinion_list.append(it)\n\
+          \        if \"risk\" in intents:    risk_list.append(it)\n\n    return {\n\
+          \        \"feature_list\": feature_list,\n        \"issue_list\": issue_list,\n\
+          \        \"opinion_list\": opinion_list,\n        \"risk_list\": risk_list,\n\
+          \        \"others_list\": others_list,\n    }"
+        code_language: python3
+        outputs:
+          feature_list:
+            children: null
+            type: array[object]
+          issue_list:
+            children: null
+            type: array[object]
+          opinion_list:
+            children: null
+            type: array[object]
+          others_list:
+            children: null
+            type: array[object]
+          risk_list:
+            children: null
+            type: array[object]
+        selected: false
+        title: 多标签分拆
+        type: code
+        variables:
+        - value_selector:
+          - '1783434116461'
+          - output
+          value_type: array[object]
+          variable: routed_items
+      height: 52
+      id: '1783436392974'
+      position:
+        x: 1624.95464120606
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 1624.95464120606
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 182
+        isInIteration: false
+        isInLoop: false
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1783436392974'
+        - feature_list
+        output_selector:
+        - '1783440404411'
+        - features
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783440093251start
+        title: Feature 功能-链路
+        type: iteration
+        width: 677
+      height: 182
+      id: '17834400932510'
+      position:
+        x: 1931.2917630435018
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 1931.2917630435018
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 677
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783440093251start
+      parentId: '17834400932510'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1955.2917630435018
+        y: -173.58366709144417
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834400932510'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ce515f94-cef4-4dd4-9e4e-691d4bdcc757
+          role: system
+          text: "你是产品需求分析师。从下面这条被判定为\"功能需求\"的用户反馈中，抽取结构化信息。\n\n抽取字段：\n- feature_name：需求名称，用规范的产品语言概括（如\"\
+            分群结果导出与分享\"）\n- user_goal：用户想达成的真实目标（如\"把分群结果低成本同步给销售和老板\"）\n- use_case：触发场景、使用频率、上下文（如\"\
+            运营团队周度同步、月底复盘\"）\n- current_blocker：当前的阻碍或低效点（如\"只能截图或逐字段复制\"）\n- expected_solution：用户明确或隐含的期望方案（如\"\
+            导出 Excel 或生成只读分享链接\"）\n- user_value：省时间 / 降成本 / 提效率 / 提体验（可多选，用顿号连接）\n\
+            - target_user_segment：用户角色/行业/规模/新老/付费（如\"中小团队运营、B端付费用户\"）\n- urgency：high\
+            \ / mid / low\n- has_workaround：用户是否已有手动绕行方案（截图、复制、手工整理等），布尔值 true/false\n\
+            \n特别注意：\n1. urgency 低不代表价值低。若用户描述的是一个\"长期手动绕行方案\"（如每周花1小时手动搬数据、用了大半年），哪怕语气平淡，也要在\
+            \ user_value 里体现其真实价值，has_workaround 置为 true。\n2. 隐性需求要把\"抱怨\"翻译成\"用户期望的能力\"\
+            ，不要只抓关键词。例如\"每次都要手动填太麻烦\"应抽成\"期望字段自动带出\"。\n3. 只抽这一条反馈里真实存在的需求，不要脑补用户没提到的功能。\n\
+            \n严格输出 JSON，不要任何解释文字，不要用 ``` 代码块包裹：\n{\n  \"features\": [\n    {\n   \
+            \   \"feature_name\": \"...\",\n      \"user_goal\": \"...\",\n      \"\
+            use_case\": \"...\",\n      \"current_blocker\": \"...\",\n      \"expected_solution\"\
+            : \"...\",\n      \"user_value\": \"...\",\n      \"target_user_segment\"\
+            : \"...\",\n      \"urgency\": \"mid\",\n      \"has_workaround\": false\n\
+            \    }\n  ]\n}\n"
+        - id: afee8807-2c38-4aa0-a266-fc68119362ef
+          role: user
+          text: 反馈内容：{{#17834400932510.item#}}
+        selected: false
+        title: A抽取LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783440374535'
+      parentId: '17834400932510'
+      position:
+        x: 118.74290396815695
+        y: 66.74749711139839
+      positionAbsolute:
+        x: 2050.0346670116587
+        y: -174.83616998004578
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(llm_text: str, origin: dict) -> dict:\n   \
+          \ txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n  \
+          \      txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n  \
+          \          txt = txt[4:]\n        txt = txt.strip()\n    try:\n        parsed\
+          \ = json.loads(txt)\n        features_raw = parsed.get(\"features\", [])\n\
+          \        if isinstance(features_raw, dict):   # 兼容 LLM 只返回单对象的情况\n     \
+          \       features_raw = [features_raw]\n    except Exception:\n        features_raw\
+          \ = []\n\n    results = []\n    for idx, f in enumerate(features_raw):\n\
+          \        if not isinstance(f, dict):\n            continue\n        results.append({\n\
+          \            \"source_id\":           origin.get(\"source_id\"),\n     \
+          \       \"user_id\":             origin.get(\"user_id\"),\n            \"\
+          timestamp\":           origin.get(\"timestamp\"),\n            \"text\"\
+          :                origin.get(\"text\"),\n            \"feature_id\":    \
+          \      f'{origin.get(\"source_id\")}-f{idx+1}',\n            \"feature_name\"\
+          :        f.get(\"feature_name\", \"\"),\n            \"user_goal\":    \
+          \       f.get(\"user_goal\", \"\"),\n            \"use_case\":         \
+          \   f.get(\"use_case\", \"\"),\n            \"current_blocker\":     f.get(\"\
+          current_blocker\", \"\"),\n            \"expected_solution\":   f.get(\"\
+          expected_solution\", \"\"),\n            \"user_value\":          f.get(\"\
+          user_value\", \"\"),\n            \"target_user_segment\": f.get(\"target_user_segment\"\
+          , \"\"),\n            \"urgency\":             f.get(\"urgency\", \"low\"\
+          ),\n            \"has_workaround\":      f.get(\"has_workaround\", False),\n\
+          \        })\n    return {\"features\": results}\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834400932510'
+        outputs:
+          features:
+            children: null
+            type: array[object]
+        selected: false
+        title: A解析Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783440374535'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '17834400932510'
+          - item
+          value_type: object
+          variable: origin
+      height: 52
+      id: '1783440404411'
+      parentId: '17834400932510'
+      position:
+        x: 399.9804455200974
+        y: 66.95794578861171
+      positionAbsolute:
+        x: 2331.272208563599
+        y: -174.62572130283246
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 182
+        isInIteration: false
+        isInLoop: false
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1783436392974'
+        - issue_list
+        output_selector:
+        - '1783440556511017834405565111'
+        - issues
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783440556511start
+        title: Issue 问题-链路
+        type: iteration
+        width: 677
+      height: 182
+      id: '17834405565110'
+      position:
+        x: 1931.2917630435018
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 1931.2917630435018
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 677
+      zIndex: 1
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405565110'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ce515f94-cef4-4dd4-9e4e-691d4bdcc757
+          role: system
+          text: "你是产品问题诊断分析师。下面这条反馈被判定为\"问题/使用障碍\"。请把其中每一个独立的问题拆开，逐个抽取结构化信息。\n\n注意：一条反馈可能包含多个互不相关的问题（如\"\
+            保存转圈\"和\"筛选结果不一致\"）。请把每个独立问题拆成数组里的一项；如果只有一个问题，数组里就一项。\n\n每个问题抽取以下字段：\n\
+            - symptom：用户看到的现象\n- affected_feature：涉及的功能模块（如\"客户标签编辑\"\"客户列表筛选\"）\n\
+            - user_action：用户做了什么操作\n- expected_result：用户预期发生什么\n- actual_result：实际发生什么\n\
+            - environment：设备/版本/渠道/网络/系统，原文没提就填\"未知\"\n- frequency：偶发 / 经常 / 每次\n\
+            - impact_scope：阻断 / 严重影响 / 轻微影响\n- reproducibility：是否具备复现线索（true/false）\n\
+            - missing_info_questions：为定位问题还需向用户追问的信息（数组，没有则空数组）\n\n要求：\n1. 归因只给\"\
+            可能方向\"，不要断定真实技术根因（不要写\"就是接口幂等问题\"）。\n2. 区分\"真问题\"和\"纯吐槽\"：纯情绪评价（如\"太难用了\"\
+            ）不属于 issue，可忽略。\n\n严格输出 JSON，不要解释、不要代码块：\n{\n  \"issues\": [\n    {\n\
+            \      \"symptom\": \"...\", \"affected_feature\": \"...\", \"user_action\"\
+            : \"...\",\n      \"expected_result\": \"...\", \"actual_result\": \"\
+            ...\", \"environment\": \"未知\",\n      \"frequency\": \"偶发\", \"impact_scope\"\
+            : \"轻微影响\",\n      \"reproducibility\": false, \"missing_info_questions\"\
+            : []\n    }\n  ]\n}\n"
+        - id: e37ac2cf-1628-4f68-971a-476c60e7b875
+          role: user
+          text: 反馈内容：{{#17834405565110.item#}}
+        selected: false
+        title: B抽取LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783440556511017834405565110'
+      parentId: '17834405565110'
+      position:
+        x: 118.74290396815695
+        y: 66.74749711139839
+      positionAbsolute:
+        x: 2050.0346670116587
+        y: 56.00578707691457
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(llm_text: str, origin: dict) -> dict:\n   \
+          \ txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n  \
+          \      txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n  \
+          \          txt = txt[4:]\n        txt = txt.strip()\n    try:\n        parsed\
+          \ = json.loads(txt)\n        issues = parsed.get(\"issues\", [])\n     \
+          \   if isinstance(issues, dict):\n            issues = [issues]\n    except\
+          \ Exception:\n        issues = []\n\n    results = []\n    for idx, iss\
+          \ in enumerate(issues):\n        if not isinstance(iss, dict):\n       \
+          \     continue\n        results.append({\n            \"source_id\":   \
+          \           origin.get(\"source_id\"),\n            \"user_id\":       \
+          \         origin.get(\"user_id\"),\n            \"timestamp\":         \
+          \     origin.get(\"timestamp\"),\n            \"text\":                \
+          \   origin.get(\"text\"),\n            \"issue_id\":               f'{origin.get(\"\
+          source_id\")}-i{idx+1}',\n            \"symptom\":                iss.get(\"\
+          symptom\", \"\"),\n            \"affected_feature\":       iss.get(\"affected_feature\"\
+          , \"\"),\n            \"user_action\":            iss.get(\"user_action\"\
+          , \"\"),\n            \"expected_result\":        iss.get(\"expected_result\"\
+          , \"\"),\n            \"actual_result\":          iss.get(\"actual_result\"\
+          , \"\"),\n            \"environment\":            iss.get(\"environment\"\
+          , \"未知\"),\n            \"frequency\":              iss.get(\"frequency\"\
+          , \"\"),\n            \"impact_scope\":           iss.get(\"impact_scope\"\
+          , \"\"),\n            \"reproducibility\":        iss.get(\"reproducibility\"\
+          , False),\n            \"missing_info_questions\": iss.get(\"missing_info_questions\"\
+          , []),\n        })\n    return {\"issues\": results}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405565110'
+        outputs:
+          issues:
+            children: null
+            type: array[object]
+        selected: false
+        title: B解析Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783440556511017834405565110'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '17834405565110'
+          - item
+          value_type: object
+          variable: origin
+      height: 52
+      id: '1783440556511017834405565111'
+      parentId: '17834405565110'
+      position:
+        x: 399.9804455200974
+        y: 66.95794578861171
+      positionAbsolute:
+        x: 2331.272208563599
+        y: 56.216235754127894
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783440556511start
+      parentId: '17834405565110'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1955.2917630435018
+        y: 57.258289965516184
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 182
+        isInIteration: false
+        isInLoop: false
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1783436392974'
+        - opinion_list
+        output_selector:
+        - '1783440576834017834405768341'
+        - aspects
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783440576834start
+        title: Opinion 评价-链路
+        type: iteration
+        width: 677
+      height: 182
+      id: '17834405768340'
+      position:
+        x: 1923.2917630435018
+        y: 452.49896653743247
+      positionAbsolute:
+        x: 1923.2917630435018
+        y: 452.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 677
+      zIndex: 1
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405768340'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ce515f94-cef4-4dd4-9e4e-691d4bdcc757
+          role: system
+          text: "你是用户认知与体验分析师。下面这条反馈被判定为\"评价/认知表达\"。请做方面级观点抽取（Aspect-based）：把用户评价的每个对象单独拆出来。\n\
+            \n注意：一条反馈常同时评价多个方面（如\"首页清爽\"是一个方面，\"指标名称看不懂\"是另一个方面）。请把每个方面拆成数组里的一项。\n\
+            \n每个 aspect 抽取以下字段：\n- aspect：评价对象（功能/性能/价格/客服/品牌/视觉/易用性/安全感等）\n- sentiment_polarity：正向\
+            \ / 中性 / 负向 / 混合\n- sentiment_intensity：情绪强度 1-5（整数）\n- opinion_summary：这个方面的观点摘要\n\
+            - reason：用户为什么这么认为\n- comparison_object：竞品/旧版本/预期，没有则填空字符串\n- is_actionable：这条观点能否转成明确产品动作（true/false）\n\
+            - sentiment_attribution：情绪归因，只填 product 或 context\n    · product = 情绪由产品本身导致\n\
+            \    · context = 用户明确声明情绪来自外部压力/个人状态等非产品因素\n\n要求：\n1. 不要把\"老板看着挺高级\"这类误判成纯正向，它可能同时隐含\"\
+            术语包装感强、解释成本高\"。\n2. 短文本如\"还行\"\"一般\"也要抽，polarity 填中性、intensity 填 1-2。\n\
+            \n严格输出 JSON，不要解释、不要代码块：\n{\n  \"aspects\": [\n    {\n      \"aspect\"\
+            : \"...\", \"sentiment_polarity\": \"正向\", \"sentiment_intensity\": 3,\n\
+            \      \"opinion_summary\": \"...\", \"reason\": \"...\", \"comparison_object\"\
+            : \"\",\n      \"is_actionable\": false, \"sentiment_attribution\": \"\
+            product\"\n    }\n  ]\n}\n"
+        - id: 2de0844e-9a3e-4fde-b59b-c20e477f04c2
+          role: user
+          text: 反馈内容：{{#17834405768340.item#}}
+        selected: false
+        title: C抽取LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783440576834017834405768340'
+      parentId: '17834405768340'
+      position:
+        x: 118.74290396815695
+        y: 66.74749711139839
+      positionAbsolute:
+        x: 2042.0346670116587
+        y: 519.2464636488309
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(llm_text: str, origin: dict) -> dict:\n   \
+          \ txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n  \
+          \      txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n  \
+          \          txt = txt[4:]\n        txt = txt.strip()\n    try:\n        parsed\
+          \ = json.loads(txt)\n        aspects = parsed.get(\"aspects\", [])\n   \
+          \     if isinstance(aspects, dict):\n            aspects = [aspects]\n \
+          \   except Exception:\n        aspects = []\n\n    results = []\n    for\
+          \ idx, asp in enumerate(aspects):\n        if not isinstance(asp, dict):\n\
+          \            continue\n        results.append({\n            \"source_id\"\
+          :             origin.get(\"source_id\"),\n            \"user_id\":     \
+          \          origin.get(\"user_id\"),\n            \"timestamp\":        \
+          \     origin.get(\"timestamp\"),\n            \"text\":                \
+          \  origin.get(\"text\"),\n            \"aspect_id\":             f'{origin.get(\"\
+          source_id\")}-a{idx+1}',\n            \"aspect\":                asp.get(\"\
+          aspect\", \"未知\"),\n            \"sentiment_polarity\":    asp.get(\"sentiment_polarity\"\
+          , \"中性\"),\n            \"sentiment_intensity\":   asp.get(\"sentiment_intensity\"\
+          , 0) or 0,\n            \"opinion_summary\":       asp.get(\"opinion_summary\"\
+          , \"\"),\n            \"reason\":                asp.get(\"reason\", \"\"\
+          ),\n            \"comparison_object\":     asp.get(\"comparison_object\"\
+          , \"\"),\n            \"is_actionable\":         asp.get(\"is_actionable\"\
+          , False),\n            \"sentiment_attribution\": asp.get(\"sentiment_attribution\"\
+          , \"product\"),\n        })\n    return {\"aspects\": results}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405768340'
+        outputs:
+          aspects:
+            children: null
+            type: array[object]
+        selected: false
+        title: C解析Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783440576834017834405768340'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '17834405768340'
+          - item
+          value_type: object
+          variable: origin
+      height: 52
+      id: '1783440576834017834405768341'
+      parentId: '17834405768340'
+      position:
+        x: 403.9804455200974
+        y: 70.95794578861171
+      positionAbsolute:
+        x: 2327.272208563599
+        y: 523.4569123260442
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783440576834start
+      parentId: '17834405768340'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1947.2917630435018
+        y: 520.4989665374325
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 182
+        isInIteration: false
+        isInLoop: false
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1783436392974'
+        - risk_list
+        output_selector:
+        - '1783522532303'
+        - scored_items
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1783440585015start
+        title: Risk 风险-链路
+        type: iteration
+        width: 963.9804455200974
+      height: 182
+      id: '17834405850150'
+      position:
+        x: 1923.2917630435018
+        y: 680.3762429533973
+      positionAbsolute:
+        x: 1923.2917630435018
+        y: 680.3762429533973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 964
+      zIndex: 1
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: ce515f94-cef4-4dd4-9e4e-691d4bdcc757
+          role: system
+          text: "你是客户风险识别分析师。下面这条反馈被判定为\"投诉/流失/风险信号\"。请抽取结构化风险信息。\n\n注意：一条反馈可能包含多个独立风险信号（如\"\
+            数据丢失\"和\"准备换平台\"是两件事）。请把每个独立风险拆成数组里的一项；如果只有一个风险，数组里就一项。\n\n抽取字段：\n- risk_type：流失\
+            \ / 投诉 / 舆情 / 付费损失 / 高价值用户受损 / 合规信任风险（可多选，用顿号连接）\n- risk_subject：个人用户\
+            \ / 企业客户 / 团队 / 公开社区用户\n- trigger_event：触发风险的具体事件\n- affected_feature_or_service：涉及的模块或服务\n\
+            - negative_intensity：负面强度 1-5（整数）\n- churn_intent_level：流失意图，只填 无/弱/中/强/已流失\n\
+            - complaint_intent_level：投诉意图，只填 无/弱/中/强/已投诉\n- business_value_hint：付费\
+            \ / 高频 / 大客户 / 未知\n- required_action：安抚 / 客服跟进 / 产品修复 / 升级处理 / 舆情监控（可多选）\n\
+            \n要求：\n1. 识别隐性流失信号，如\"我们团队已经在看别的方案了\"= churn_intent_level 中或强。\n2. 不要自动承诺赔付/退款/SLA/具体修复时间，只描述建议动作类型。\n\
+            \n严格输出 JSON，不要解释、不要代码块：\n{\n  \"risks\": [\n    {\n      \"risk_type\"\
+            : \"...\", \"risk_subject\": \"...\", \"trigger_event\": \"...\",\n  \
+            \    \"affected_feature_or_service\": \"...\", \"negative_intensity\"\
+            : 3,\n      \"churn_intent_level\": \"无\", \"complaint_intent_level\"\
+            : \"无\",\n      \"business_value_hint\": \"未知\", \"required_action\":\
+            \ \"...\"\n    }\n  ]\n}\n"
+        - id: 1d01a5ae-90fd-410b-9ee6-cb16f5179959
+          role: user
+          text: 反馈内容：{{#17834405850150.item#}}
+        selected: false
+        title: D抽取LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783440585015017834405850150'
+      parentId: '17834405850150'
+      position:
+        x: 118.74290396815695
+        y: 66.74749711139839
+      positionAbsolute:
+        x: 2042.0346670116587
+        y: 747.1237400647957
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(llm_text: str, origin: dict) -> dict:\n   \
+          \ txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n  \
+          \      txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n  \
+          \          txt = txt[4:]\n        txt = txt.strip()\n    try:\n        parsed\
+          \ = json.loads(txt)\n        risks_raw = parsed.get(\"risks\", [])\n   \
+          \     if isinstance(risks_raw, dict):\n            risks_raw = [risks_raw]\n\
+          \    except Exception:\n        risks_raw = []\n\n    results = []\n   \
+          \ for idx, r in enumerate(risks_raw):\n        if not isinstance(r, dict):\n\
+          \            continue\n        results.append({\n            \"source_id\"\
+          :                   origin.get(\"source_id\"),\n            \"user_id\"\
+          :                     origin.get(\"user_id\"),\n            \"timestamp\"\
+          :                   origin.get(\"timestamp\"),\n            \"text\":  \
+          \                      origin.get(\"text\"),\n            \"risk_id\": \
+          \                    f'{origin.get(\"source_id\")}-r{idx+1}',\n        \
+          \    \"risk_type\":                   r.get(\"risk_type\", \"\"),\n    \
+          \        \"risk_subject\":                r.get(\"risk_subject\", \"\"),\n\
+          \            \"trigger_event\":               r.get(\"trigger_event\", \"\
+          \"),\n            \"affected_feature_or_service\": r.get(\"affected_feature_or_service\"\
+          , \"\"),\n            \"negative_intensity\":          r.get(\"negative_intensity\"\
+          , 0) or 0,\n            \"churn_intent_level\":          r.get(\"churn_intent_level\"\
+          , \"无\"),\n            \"complaint_intent_level\":      r.get(\"complaint_intent_level\"\
+          , \"无\"),\n            \"business_value_hint\":         r.get(\"business_value_hint\"\
+          , \"未知\"),\n            \"required_action\":             r.get(\"required_action\"\
+          , \"\"),\n        })\n    return {\"risk_items\": results}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        outputs:
+          risk_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: D解析Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783440585015017834405850150'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '17834405850150'
+          - item
+          value_type: object
+          variable: origin
+      height: 52
+      id: '1783440585015017834405850151'
+      parentId: '17834405850150'
+      position:
+        x: 403.9804455200974
+        y: 69.23618989521901
+      positionAbsolute:
+        x: 2327.272208563599
+        y: 749.6124328486163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1783440585015start
+      parentId: '17834405850150'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1947.2917630435018
+        y: 748.3762429533973
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "def main(nested: list) -> dict:\n    flat = []\n    for group in nested:\n\
+          \        if isinstance(group, list):\n            flat.extend(group)\n \
+          \       elif isinstance(group, dict):\n            flat.append(group)\n\
+          \    return {\"feature_items\": flat}\n"
+        code_language: python3
+        outputs:
+          feature_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: A拍平Code
+        type: code
+        variables:
+        - value_selector:
+          - '17834400932510'
+          - output
+          value_type: array[object]
+          variable: nested
+      height: 52
+      id: '1783521951848'
+      position:
+        x: 2955.2917630435018
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 2955.2917630435018
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(nested: list) -> dict:\n    flat = []\n    for group in nested:\n\
+          \        if isinstance(group, list):\n            flat.extend(group)\n \
+          \       elif isinstance(group, dict):\n            flat.append(group)\n\
+          \    return {\"issue_items\": flat}\n"
+        code_language: python3
+        outputs:
+          issue_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: B拍平Code
+        type: code
+        variables:
+        - value_selector:
+          - '17834405565110'
+          - output
+          value_type: array[object]
+          variable: nested
+      height: 52
+      id: '1783522055711'
+      position:
+        x: 2955.2917630435018
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 2955.2917630435018
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(nested: list) -> dict:\n    flat = []\n   \
+          \ if nested is None:\n        nested = []\n    if not isinstance(nested,\
+          \ list):\n        nested = []\n\n    for group in nested:\n        if isinstance(group,\
+          \ list):\n            flat.extend(group)\n        elif isinstance(group,\
+          \ dict):\n            flat.append(group)\n\n    return {\"opinion_items_json\"\
+          : json.dumps(flat, ensure_ascii=False)}"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          opinion_items_json:
+            children: null
+            type: string
+        selected: false
+        title: C拍平Code
+        type: code
+        variables:
+        - value_selector:
+          - '17834405768340'
+          - output
+          value_type: array[object]
+          variable: nested
+      height: 52
+      id: '17835223989700'
+      position:
+        x: 2939.2917630435018
+        y: 452.49896653743247
+      positionAbsolute:
+        x: 2939.2917630435018
+        y: 452.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(risk_items: list) -> dict:\n    churn_map     = {\"无\": 0,\
+          \ \"弱\": 1, \"中\": 3, \"强\": 4, \"已流失\": 5}\n    complaint_map = {\"无\"\
+          : 0, \"弱\": 1, \"中\": 3, \"强\": 4, \"已投诉\": 5}\n\n    scored = []\n    for\
+          \ r in risk_items:\n        if not isinstance(r, dict):\n            continue\n\
+          \        severity   = r.get(\"negative_intensity\", 0) or 0\n        urgency\
+          \    = max(churn_map.get(r.get(\"churn_intent_level\", \"无\"), 0),\n   \
+          \                      complaint_map.get(r.get(\"complaint_intent_level\"\
+          , \"无\"), 0))\n        user_value = 5 if r.get(\"business_value_hint\")\
+          \ in [\"付费\", \"大客户\", \"高频\"] else 2\n        score      = severity * 0.4\
+          \ + urgency * 0.4 + user_value * 0.2\n        r[\"risk_score\"] = round(score,\
+          \ 2)\n        r[\"risk_level\"]  = \"P0\" if score >= 4 else (\"P1\" if\
+          \ score >= 2.5 else \"P2\")\n        scored.append(r)\n    return {\"scored_items\"\
+          : scored}\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '17834405850150'
+        outputs:
+          scored_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: D评分Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783440585015017834405850151'
+          - risk_items
+          value_type: array[object]
+          variable: risk_items
+      height: 52
+      id: '1783522532303'
+      parentId: '17834405850150'
+      position:
+        x: 705.9804455200974
+        y: 69.23618989521901
+      positionAbsolute:
+        x: 2629.272208563599
+        y: 749.6124328486163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(nested: list) -> dict:\n    flat = []\n    for group in nested:\n\
+          \        if isinstance(group, list):\n            flat.extend(group)\n \
+          \       elif isinstance(group, dict):\n            flat.append(group)\n\
+          \    return {\"risk_items_flat\": flat}\n"
+        code_language: python3
+        outputs:
+          risk_items_flat:
+            children: null
+            type: array[object]
+        selected: false
+        title: D拍平Code
+        type: code
+        variables:
+        - value_selector:
+          - '17834405850150'
+          - output
+          value_type: array[object]
+          variable: nested
+      height: 52
+      id: '1783522602007'
+      position:
+        x: 2939.2917630435018
+        y: 680.3762429533973
+      positionAbsolute:
+        x: 2939.2917630435018
+        y: 680.3762429533973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import csv\nimport io\n\ndef main(others_list: list) -> dict:\n   \
+          \ rows = others_list or []\n\n    buf = io.StringIO()\n    writer = csv.writer(buf)\n\
+          \    writer.writerow([\"source_id\", \"user_id\", \"timestamp\", \"all_intents\"\
+          , \"route_reason\", \"text\"])\n    for it in rows:\n        if not it:\n\
+          \            continue\n        intents = it.get(\"all_intents\", [])\n \
+          \       intents_str = \"|\".join(intents) if isinstance(intents, list) else\
+          \ str(intents)\n        writer.writerow([\n            it.get(\"source_id\"\
+          , \"\"),\n            it.get(\"user_id\", \"\"),\n            it.get(\"\
+          timestamp\", \"\"),\n            intents_str,\n            it.get(\"route_reason\"\
+          , \"\"),\n            (it.get(\"text\", \"\") or \"\").replace(\"\\n\",\
+          \ \" \"),\n        ])\n\n    return {\n        \"others_csv\":   buf.getvalue(),\n\
+          \        \"others_count\": len(rows),\n    }\n"
+        code_language: python3
+        outputs:
+          others_count:
+            children: null
+            type: number
+          others_csv:
+            children: null
+            type: string
+        selected: false
+        title: others导出CSV
+        type: code
+        variables:
+        - value_selector:
+          - '1783436392974'
+          - others_list
+          value_type: array[object]
+          variable: others_list
+      height: 52
+      id: '1783522656521'
+      position:
+        x: 3915.291763043502
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 3915.291763043502
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(opinion_items_json: str) -> dict:\n    try:\n\
+          \        opinion_items = json.loads(opinion_items_json or \"[]\")\n    except\
+          \ Exception:\n        opinion_items = []\n    if not isinstance(opinion_items,\
+          \ list):\n        opinion_items = []\n\n    stats = {}\n    for asp in opinion_items:\n\
+          \        if not isinstance(asp, dict):\n            continue\n        if\
+          \ asp.get(\"sentiment_attribution\") == \"context\":\n            continue\n\
+          \        key = asp.get(\"aspect\", \"未知\")\n        if key not in stats:\n\
+          \            stats[key] = {\"count\": 0, \"pos\": 0, \"neg\": 0, \"neu\"\
+          : 0,\n                          \"mixed\": 0, \"intensity_sum\": 0}\n  \
+          \      s = stats[key]\n        s[\"count\"] += 1\n        s[\"intensity_sum\"\
+          ] += asp.get(\"sentiment_intensity\", 0) or 0\n        pol = asp.get(\"\
+          sentiment_polarity\", \"中性\")\n        if pol == \"正向\":\n            s[\"\
+          pos\"] += 1\n        elif pol == \"负向\":\n            s[\"neg\"] += 1\n\
+          \        elif pol == \"混合\":\n            s[\"mixed\"] += 1\n        else:\n\
+          \            s[\"neu\"] += 1\n\n    result = []\n    for asp, s in stats.items():\n\
+          \        avg = round(s[\"intensity_sum\"] / s[\"count\"], 2) if s[\"count\"\
+          ] else 0\n        result.append({\"aspect\": asp, \"count\": s[\"count\"\
+          ],\n                       \"positive\": s[\"pos\"], \"negative\": s[\"\
+          neg\"],\n                       \"neutral\": s[\"neu\"], \"mixed\": s[\"\
+          mixed\"],\n                       \"avg_intensity\": avg})\n    result.sort(key=lambda\
+          \ x: x[\"count\"], reverse=True)\n\n    # 关键改动：输出字符串，不再输出数组\n    return\
+          \ {\"aspect_stats_json\": json.dumps(result, ensure_ascii=False)}"
+        code_language: python3
+        outputs:
+          aspect_stats_json:
+            children: null
+            type: string
+        selected: false
+        title: C统计Code
+        type: code
+        variables:
+        - value_selector:
+          - '17835223989700'
+          - opinion_items_json
+          value_type: string
+          variable: opinion_items_json
+      height: 52
+      id: '1783526532013'
+      position:
+        x: 4751.291763043502
+        y: 452.49896653743247
+      positionAbsolute:
+        x: 4751.291763043502
+        y: 452.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(risk_items: list) -> dict:\n    users = {}\n    for it in\
+          \ risk_items:\n        uid = it.get(\"user_id\", \"unknown\")\n        if\
+          \ uid not in users:\n            users[uid] = {\"user_id\": uid, \"records\"\
+          : [],\n                          \"max_score\": 0, \"count\": 0}\n     \
+          \   u = users[uid]\n        u[\"records\"].append(it)\n        u[\"count\"\
+          ] += 1\n        u[\"max_score\"] = max(u[\"max_score\"], it.get(\"risk_score\"\
+          , 0) or 0)\n\n    profiles = []\n    for uid, u in users.items():\n    \
+          \    # 同一用户多条 → 每多一条加权 0.5（累积升权，设计文档要求）\n        boosted = u[\"max_score\"\
+          ] + (u[\"count\"] - 1) * 0.5\n        u[\"boosted_score\"] = round(boosted,\
+          \ 2)\n        u[\"final_level\"] = \"P0\" if boosted >= 4 else (\"P1\" if\
+          \ boosted >= 2.5 else \"P2\")\n        profiles.append(u)\n\n    profiles.sort(key=lambda\
+          \ x: x[\"boosted_score\"], reverse=True)  # 高风险排前面\n    return {\"risk_profiles\"\
+          : profiles}\n\n"
+        code_language: python3
+        outputs:
+          risk_profiles:
+            children: null
+            type: array[object]
+        selected: false
+        title: D聚合Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783522602007'
+          - risk_items_flat
+          value_type: array[object]
+          variable: risk_items
+      height: 52
+      id: '1783526578478'
+      position:
+        x: 4758.434494444449
+        y: 680.3762429533973
+      positionAbsolute:
+        x: 4758.434494444449
+        y: 680.3762429533973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(feature_items: list) -> dict:\n    items = []\n    for it\
+          \ in feature_items:\n        if not it:\n            continue\n        parts\
+          \ = [\n            it.get(\"feature_name\", \"\"),\n            it.get(\"\
+          user_goal\", \"\"),\n            it.get(\"use_case\", \"\"),\n         \
+          \   it.get(\"current_blocker\", \"\"),\n        ]\n        items.append({\n\
+          \            \"id\":   it.get(\"feature_id\"),   # 用 feature_id，不要用 source_id\n\
+          \            \"text\": \" \".join(p for p in parts if p),\n        })\n\
+          \    return {\"payload_items\": items}\n"
+        code_language: python3
+        outputs:
+          payload_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: A-准备payload
+        type: code
+        variables:
+        - value_selector:
+          - '1783521951848'
+          - feature_items
+          value_type: array[object]
+          variable: feature_items
+      height: 52
+      id: '1783689682646'
+      position:
+        x: 3257.2917630435018
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 3257.2917630435018
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-289
+            key: ''
+            type: text
+            value: "{\n  \"method\": \"hdbscan\",\n  \"min_cluster_size\": 2,\n  \"\
+              items\": {{#1783689682646.payload_items#}}\n}"
+          type: json
+        headers: Content-Type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          connect: 10
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+          read: 120
+          write: 120
+        title: A-聚类HTTP
+        type: http-request
+        url: https://quicken-pebbly-playroom.ngrok-free.dev/cluster
+        variables: []
+      height: 137
+      id: '1783689753646'
+      position:
+        x: 3559.2917630435018
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 3559.2917630435018
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(http_body: str, feature_items: list) -> dict:\n\
+          \    try:\n        data = json.loads(http_body or \"{}\")\n    except Exception:\n\
+          \        data = {}\n\n    by_id = {it.get(\"feature_id\"): it for it in\
+          \ feature_items if it}\n\n    clusters = []\n    for c in data.get(\"clusters\"\
+          , []):\n        members = [by_id[i] for i in c.get(\"member_ids\", []) if\
+          \ i in by_id]\n        uniq_users = len({m.get(\"user_id\") for m in members})\n\
+          \        clusters.append({\n            \"cluster_id\":  c.get(\"cluster_id\"\
+          ),\n            \"size\":        len(members),\n            \"user_count\"\
+          :  uniq_users,\n            \"members\":     members,\n        })\n\n  \
+          \  noise = [by_id[i] for i in data.get(\"noise\", []) if i in by_id]\n\n\
+          \    return {\"clusters\": clusters, \"noise_items\": noise}\n\n"
+        code_language: python3
+        outputs:
+          clusters:
+            children: null
+            type: array[object]
+          noise_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: A-回填Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783689753646'
+          - body
+          value_type: string
+          variable: http_body
+        - value_selector:
+          - '1783521951848'
+          - feature_items
+          value_type: array[object]
+          variable: feature_items
+      height: 52
+      id: '1783690199493'
+      position:
+        x: 3857.517645810032
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 3857.517645810032
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(clusters: list) -> dict:\n    lines = []\n    for c in clusters:\n\
+          \        quotes = []\n        for m in c.get(\"members\", [])[:3]:\n   \
+          \         parts = [\n                m.get(\"feature_name\", \"\"),\n  \
+          \              m.get(\"user_goal\", \"\"),\n                m.get(\"use_case\"\
+          , \"\"),\n            ]\n            quotes.append(\" \".join(p for p in\
+          \ parts if p))\n        joined = \" / \".join(q[:60] for q in quotes if\
+          \ q)\n        lines.append(f'簇{c.get(\"cluster_id\")}（{c.get(\"size\")}条）：{joined}')\n\
+          \    return {\"cluster_brief\": \"\\n\".join(lines)}\n"
+        code_language: python3
+        outputs:
+          cluster_brief:
+            children: null
+            type: string
+        selected: false
+        title: A-簇摘要Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783690199493'
+          - clusters
+          value_type: array[object]
+          variable: clusters
+      height: 52
+      id: '1783690334406'
+      position:
+        x: 4163.291763043502
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 4163.291763043502
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d2ff986d-248c-43a4-8125-b0c907d0c8b2
+          role: system
+          text: '下面每一行是一个需求簇：簇号、条数、几条代表性原文。请为每个簇起一个规范的产品需求名，并提炼这一簇用户的共同目标。
+
+
+            严格输出 JSON 数组，不要任何解释和代码块，簇号 cluster_id 用我给的原始数字：
+
+            [{"cluster_id": 0, "cluster_name": "...", "common_goal": "..."}]
+
+            '
+        - id: 7a3f19b4-7f85-4c6f-acf2-1138ebd6e12c
+          role: user
+          text: 需求簇列表：{{#1783690334406.cluster_brief#}}
+        selected: false
+        title: A-命名LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783690386709'
+      position:
+        x: 4465.291763043502
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 4465.291763043502
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(clusters: list, llm_text: str) -> dict:\n \
+          \   txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n\
+          \        txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n\
+          \            txt = txt[4:]\n        txt = txt.strip()\n    try:\n      \
+          \  names = {item[\"cluster_id\"]: item for item in json.loads(txt)}\n  \
+          \  except Exception:\n        names = {}\n\n    result = []\n    for c in\
+          \ clusters:\n        cid = c.get(\"cluster_id\")\n        if cid in names:\n\
+          \            c[\"cluster_name\"] = names[cid].get(\"cluster_name\", \"\"\
+          )\n            c[\"common_goal\"]  = names[cid].get(\"common_goal\", \"\"\
+          )\n        result.append(c)\n    return {\"named_feature_clusters\": result}"
+        code_language: python3
+        outputs:
+          named_feature_clusters:
+            children: null
+            type: array[object]
+        selected: false
+        title: A-命名合并Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783690199493'
+          - clusters
+          value_type: array[object]
+          variable: clusters
+        - value_selector:
+          - '1783690386709'
+          - text
+          value_type: string
+          variable: llm_text
+      height: 52
+      id: '1783690482845'
+      position:
+        x: 4767.291763043502
+        y: -241.58366709144417
+      positionAbsolute:
+        x: 4767.291763043502
+        y: -241.58366709144417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(issue_items: list) -> dict:\n    items = []\n    for it in\
+          \ issue_items:\n        if not it:\n            continue\n        parts\
+          \ = [\n            it.get(\"affected_feature\", \"\"),\n            it.get(\"\
+          symptom\", \"\"),\n            it.get(\"actual_result\", \"\"),\n      \
+          \  ]\n        items.append({\n            \"id\":   it.get(\"issue_id\"\
+          ),   # 用 issue_id，不要用 source_id\n            \"text\": \" \".join(p for\
+          \ p in parts if p),\n        })\n    return {\"payload_items\": items}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          payload_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: B-准备payload
+        type: code
+        variables:
+        - value_selector:
+          - '1783522055711'
+          - issue_items
+          value_type: array[object]
+          variable: issue_items
+      height: 52
+      id: '17836906528440'
+      position:
+        x: 3257.2917630435018
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 3257.2917630435018
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-289
+            key: ''
+            type: text
+            value: "{\n  \"method\": \"hdbscan\",\n  \"min_cluster_size\": 2,\n  \"\
+              items\": {{#17836906528440.payload_items#}}\n}"
+          type: json
+        desc: ''
+        headers: Content-Type:application/json
+        isInIteration: false
+        isInLoop: false
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          connect: 10
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+          read: 120
+          write: 120
+        title: B-聚类HTTP
+        type: http-request
+        url: https://quicken-pebbly-playroom.ngrok-free.dev/cluster
+        variables: []
+      height: 137
+      id: '17836906528441'
+      position:
+        x: 3559.2917630435018
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 3559.2917630435018
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(http_body: str, issue_items: list) -> dict:\n\
+          \    try:\n        data = json.loads(http_body or \"{}\")\n    except Exception:\n\
+          \        data = {}\n\n    by_id = {it.get(\"issue_id\"): it for it in issue_items\
+          \ if it}\n\n    clusters = []\n    for c in data.get(\"clusters\", []):\n\
+          \        members = [by_id[i] for i in c.get(\"member_ids\", []) if i in\
+          \ by_id]\n        uniq_users = len({m.get(\"user_id\") for m in members})\n\
+          \        clusters.append({\n            \"cluster_id\":  c.get(\"cluster_id\"\
+          ),\n            \"size\":        len(members),\n            \"user_count\"\
+          :  uniq_users,\n            \"members\":     members,\n        })\n\n  \
+          \  noise = [by_id[i] for i in data.get(\"noise\", []) if i in by_id]\n\n\
+          \    return {\"clusters\": clusters, \"noise_items\": noise}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          clusters:
+            children: null
+            type: array[object]
+          noise_items:
+            children: null
+            type: array[object]
+        selected: false
+        title: B-回填Code
+        type: code
+        variables:
+        - value_selector:
+          - '17836906528441'
+          - body
+          value_type: string
+          variable: http_body
+        - value_selector:
+          - '1783522055711'
+          - issue_items
+          value_type: array[object]
+          variable: issue_items
+      height: 52
+      id: '17836906528442'
+      position:
+        x: 3857.517645810032
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 3857.517645810032
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(clusters: list) -> dict:\n    lines = []\n    for c in clusters:\n\
+          \        quotes = []\n        for m in c.get(\"members\", [])[:3]:\n   \
+          \         feat = m.get(\"affected_feature\", \"\")\n            symptom\
+          \ = m.get(\"symptom\", \"\")\n            actual = m.get(\"actual_result\"\
+          , \"\")\n            line = f\"[{feat}] {symptom} → 实际:{actual}\".strip()\n\
+          \            if line:\n                quotes.append(line)\n        joined\
+          \ = \" / \".join(q[:80] for q in quotes if q)\n        lines.append(f'簇{c.get(\"\
+          cluster_id\")}（{c.get(\"size\")}条）：{joined}')\n    return {\"cluster_brief\"\
+          : \"\\n\".join(lines)}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          cluster_brief:
+            children: null
+            type: string
+        selected: false
+        title: B-簇摘要Code
+        type: code
+        variables:
+        - value_selector:
+          - '17836906528442'
+          - clusters
+          value_type: array[object]
+          variable: clusters
+      height: 52
+      id: '17836906528443'
+      position:
+        x: 4163.291763043502
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 4163.291763043502
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d2ff986d-248c-43a4-8125-b0c907d0c8b2
+          role: system
+          text: '下面每一行是一个问题簇：簇号、条数、几条代表性问题描述（含模块、现象、实际结果）。请为每个簇起一个规范的问题描述名，并提出这一簇的根因假设（只给可能方向，不要断定真实技术根因）。
+
+
+            严格输出 JSON 数组，不要任何解释和代码块，簇号 cluster_id 用我给的原始数字：
+
+            [{"cluster_id": 0, "cluster_name": "...", "root_cause_hypothesis": "..."}]
+
+            '
+        - id: 7a3f19b4-7f85-4c6f-acf2-1138ebd6e12c
+          role: user
+          text: 需求簇列表：{{#17836906528443.cluster_brief#}}
+        selected: false
+        title: B-命名LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17836906528444'
+      position:
+        x: 4465.291763043502
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 4465.291763043502
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(clusters: list, llm_text: str) -> dict:\n \
+          \   txt = (llm_text or \"\").strip()\n    if txt.startswith(\"```\"):\n\
+          \        txt = txt.strip(\"`\")\n        if txt.startswith(\"json\"):\n\
+          \            txt = txt[4:]\n        txt = txt.strip()\n    try:\n      \
+          \  names = {item[\"cluster_id\"]: item for item in json.loads(txt)}\n  \
+          \  except Exception:\n        names = {}\n\n    result = []\n    for c in\
+          \ clusters:\n        cid = c.get(\"cluster_id\")\n        if cid in names:\n\
+          \            c[\"cluster_name\"] = names[cid].get(\"cluster_name\", \"\"\
+          )\n            c[\"root_cause_hypothesis\"] = names[cid].get(\"root_cause_hypothesis\"\
+          , \"\")\n        result.append(c)\n    return {\"named_issue_clusters\"\
+          : result}"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          named_issue_clusters:
+            children: null
+            type: array[object]
+        selected: false
+        title: 'B-命名合并Code '
+        type: code
+        variables:
+        - value_selector:
+          - '17836906528442'
+          - clusters
+          value_type: array[object]
+          variable: clusters
+        - value_selector:
+          - '17836906528444'
+          - text
+          value_type: string
+          variable: llm_text
+      height: 52
+      id: '17836906528445'
+      position:
+        x: 4767.291763043502
+        y: -10.741710034483816
+      positionAbsolute:
+        x: 4767.291763043502
+        y: -10.741710034483816
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(named_feature_clusters: list[dict], named_issue_clusters:\
+          \ list[dict], aspect_stats: list[dict], risk_profiles: list[dict]) -> dict:\n\
+          \    return {\n        \"feature_clusters_str\": json.dumps(named_feature_clusters,\
+          \ ensure_ascii=False),\n        \"issue_clusters_str\": json.dumps(named_issue_clusters,\
+          \ ensure_ascii=False),\n        \"aspect_stats_str\": json.dumps(aspect_stats,\
+          \ ensure_ascii=False),\n        \"risk_profiles_str\": json.dumps(risk_profiles,\
+          \ ensure_ascii=False),\n    }"
+        code_language: python3
+        outputs:
+          aspect_stats_str:
+            children: null
+            type: string
+          feature_clusters_str:
+            children: null
+            type: string
+          issue_clusters_str:
+            children: null
+            type: string
+          risk_profiles_str:
+            children: null
+            type: string
+        selected: false
+        title: 融合预处理Code
+        type: code
+        variables:
+        - value_selector:
+          - '1783690482845'
+          - named_feature_clusters
+          value_type: array[object]
+          variable: named_feature_clusters
+        - value_selector:
+          - '17836906528445'
+          - named_issue_clusters
+          value_type: array[object]
+          variable: named_issue_clusters
+        - value_selector:
+          - '1783526532013'
+          - aspect_stats_json
+          value_type: string
+          variable: aspect_stats
+        - value_selector:
+          - '1783526578478'
+          - risk_profiles
+          value_type: array[object]
+          variable: risk_profiles
+      height: 52
+      id: '1783691889383'
+      position:
+        x: 5082.573870566128
+        y: 349.79189359676576
+      positionAbsolute:
+        x: 5082.573870566128
+        y: 349.79189359676576
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 3772f433-c589-415c-883d-718c97539f95
+          role: system
+          text: '你是产品洞察分析师。下面是四条分析链路的结构化结果，请整合成一份洞察摘要。
+
+
+            【需求聚类结果】{{#1783691889383.feature_clusters_str#}}
+
+            【问题聚类结果】{{#1783691889383.issue_clusters_str#}}
+
+            【观点统计结果】{{#1783691889383.aspect_stats_str#}}
+
+            【风险用户档案】{{#1783691889383.risk_profiles_str#}}
+
+
+            请输出：
+
+            1. Top 3-5 需求（附出现频次、代表原话、建议优先级）
+
+            2. Top 3-5 高频问题（附严重度、影响模块）
+
+            3. 用户认知摘要（正向口碑来源 + 负向认知来源各一段）
+
+            4. 风险清单（P0 的置顶标红，写清触发原因和建议负责人）
+
+            5. 关键机会点：如果某个主题同时出现在需求+问题+负面认知+风险里，重点标出，优先级应显著提高。
+
+
+            用清晰的 Markdown 输出。'
+        selected: false
+        title: 洞察LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1783692936600'
+      position:
+        x: 5382.644276843271
+        y: 349.79189359676576
+      positionAbsolute:
+        x: 5382.644276843271
+        y: 349.79189359676576
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1783692936600'
+          - text
+          value_type: string
+          variable: report
+        - value_selector:
+          - '1783522656521'
+          - others_csv
+          value_type: string
+          variable: others_csv
+        - value_selector:
+          - '1783522656521'
+          - others_count
+          value_type: number
+          variable: others_count
+        selected: false
+        title: 输出
+        type: end
+      height: 140
+      id: '1783693241070'
+      position:
+        x: 5705.035318401993
+        y: 284.49896653743247
+      positionAbsolute:
+        x: 5705.035318401993
+        y: 284.49896653743247
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -570.6798794706548
+      y: 157.23586751028336
+      zoom: 0.3486859165876011
+  rag_pipeline_variables: []
